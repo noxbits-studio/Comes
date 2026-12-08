@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "providers": [
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "protocol": "gemini",
+      "default_model": "gemini-2.5-flash",
+      "models": ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
+      "api_key_hint": "AIza..."
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "protocol": "openai_compatible",
+      "default_model": "openai/gpt-oss-120b",
+      "models": ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+      "api_key_hint": "gsk_..."
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "protocol": "openai_compatible",
+      "default_model": "openrouter/free",
+      "models": ["openrouter/free", "deepseek/deepseek-chat-v3-0324:free"],
+      "api_key_hint": "sk-or-v1-..."
+    }
+  ]
+}
