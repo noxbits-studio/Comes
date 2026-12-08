@@ -1,5 +1,6 @@
 {
-  "version": 1,
+  "version": 2,
+  "updated": "2026-12-09",
   "providers": [
     {
       "id": "gemini",
@@ -8,7 +9,12 @@
       "protocol": "gemini",
       "default_model": "gemini-2.5-flash",
       "models": ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
-      "api_key_hint": "AIza..."
+      "api_key_hint": "AIza...",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Free tier di Google AI Studio, ada batas harian. Cek kebijakan penggunaan data tier gratis.",
+      "trains_on_data": "unknown",
+      "signup_url": "https://aistudio.google.com/apikey"
     },
     {
       "id": "groq",
@@ -17,7 +23,13 @@
       "protocol": "openai_compatible",
       "default_model": "openai/gpt-oss-120b",
       "models": ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
-      "api_key_hint": "gsk_..."
+      "api_key_hint": "gsk_...",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Free tier tanpa kartu kredit, ada rate limit.",
+      "requires_card": false,
+      "trains_on_data": "no",
+      "signup_url": "https://console.groq.com/keys"
     },
     {
       "id": "openrouter",
@@ -25,8 +37,149 @@
       "base_url": "https://openrouter.ai/api/v1",
       "protocol": "openai_compatible",
       "default_model": "openrouter/free",
-      "models": ["openrouter/free", "deepseek/deepseek-chat-v3-0324:free"],
-      "api_key_hint": "sk-or-v1-..."
+      "models": ["openrouter/free", "deepseek/deepseek-chat-v3-0324:free", "google/gemma-3-27b-it:free"],
+      "api_key_hint": "sk-or-v1-...",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Model berakhiran :free. Batas harian kecil tanpa top-up. Kebijakan data berbeda per model.",
+      "requires_card": false,
+      "trains_on_data": "unknown",
+      "signup_url": "https://openrouter.ai/keys"
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "protocol": "openai_compatible",
+      "default_model": "llama-3.3-70b",
+      "models": ["llama-3.3-70b", "llama3.1-8b"],
+      "api_key_hint": "csk-...",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Free tier tanpa kartu kredit, ada batas token harian.",
+      "requires_card": false,
+      "trains_on_data": "no",
+      "signup_url": "https://cloud.cerebras.ai"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI",
+      "base_url": "https://api.mistral.ai/v1",
+      "protocol": "openai_compatible",
+      "default_model": "mistral-small-latest",
+      "models": ["mistral-small-latest", "codestral-latest", "open-mistral-nemo"],
+      "api_key_hint": "API Key Mistral",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Tier Experiment gratis. Data dapat dipakai untuk training, hindari untuk data siswa.",
+      "requires_card": false,
+      "trains_on_data": "yes",
+      "signup_url": "https://console.mistral.ai/api-keys"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA NIM",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "protocol": "openai_compatible",
+      "default_model": "meta/llama-3.3-70b-instruct",
+      "models": ["meta/llama-3.3-70b-instruct", "nvidia/llama-3.3-nemotron-super-49b-v1.5"],
+      "api_key_hint": "nvapi-...",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Developer tier gratis untuk prototyping. Mungkin butuh verifikasi nomor telepon.",
+      "trains_on_data": "unknown",
+      "signup_url": "https://build.nvidia.com"
+    },
+    {
+      "id": "github-models",
+      "name": "GitHub Models",
+      "base_url": "https://models.github.ai/inference",
+      "protocol": "openai_compatible",
+      "default_model": "openai/gpt-4.1",
+      "models": ["openai/gpt-4.1", "deepseek/deepseek-v3-0324"],
+      "api_key_hint": "github_pat_... (izin models:read)",
+      "supports_model_list": false,
+      "free": true,
+      "free_note": "Gratis dengan GitHub token, rate limit ketat. Daftar model tidak lewat /models standar.",
+      "trains_on_data": "unknown",
+      "signup_url": "https://github.com/settings/personal-access-tokens"
+    },
+    {
+      "id": "sambanova",
+      "name": "SambaNova",
+      "base_url": "https://api.sambanova.ai/v1",
+      "protocol": "openai_compatible",
+      "default_model": "Meta-Llama-3.3-70B-Instruct",
+      "models": ["Meta-Llama-3.3-70B-Instruct", "Llama-4-Maverick-17B-128E-Instruct", "Qwen3-32B"],
+      "api_key_hint": "API Key SambaNova",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Kredit gratis untuk pengguna baru dan/atau tier terbatas. Cek dokumentasi terkini.",
+      "trains_on_data": "unknown",
+      "signup_url": "https://cloud.sambanova.ai/apis"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Router",
+      "base_url": "https://router.huggingface.co/v1",
+      "protocol": "openai_compatible",
+      "default_model": "meta-llama/Llama-3.3-70B-Instruct",
+      "models": ["meta-llama/Llama-3.3-70B-Instruct"],
+      "api_key_hint": "hf_...",
+      "supports_model_list": true,
+      "free": true,
+      "free_note": "Kredit gratis kecil per bulan, lalu berbayar.",
+      "trains_on_data": "unknown",
+      "signup_url": "https://huggingface.co/settings/tokens"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere (Compatibility)",
+      "base_url": "https://api.cohere.ai/compatibility/v1",
+      "protocol": "openai_compatible",
+      "default_model": "command-a-03-2025",
+      "models": ["command-a-03-2025"],
+      "api_key_hint": "API Key Cohere",
+      "free": true,
+      "free_note": "Trial key gratis dengan batas panggilan per bulan dan pembatasan pemakaian komersial.",
+      "trains_on_data": "unknown",
+      "signup_url": "https://dashboard.cohere.com/api-keys"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "base_url": "https://api.openai.com/v1",
+      "protocol": "openai_compatible",
+      "default_model": "gpt-4o-mini",
+      "models": ["gpt-4o-mini", "gpt-4.1-mini", "gpt-4.1"],
+      "api_key_hint": "sk-...",
+      "supports_model_list": true,
+      "free": false,
+      "signup_url": "https://platform.openai.com/api-keys"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "base_url": "https://api.deepseek.com/v1",
+      "protocol": "openai_compatible",
+      "default_model": "deepseek-chat",
+      "models": ["deepseek-chat", "deepseek-reasoner"],
+      "api_key_hint": "sk-...",
+      "supports_model_list": true,
+      "free": false,
+      "signup_url": "https://platform.deepseek.com/api_keys"
+    },
+    {
+      "id": "together",
+      "name": "Together AI",
+      "base_url": "https://api.together.xyz/v1",
+      "protocol": "openai_compatible",
+      "default_model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "models": ["meta-llama/Llama-3.3-70B-Instruct-Turbo", "Qwen/Qwen2.5-72B-Instruct-Turbo"],
+      "api_key_hint": "API Key Together",
+      "supports_model_list": true,
+      "free": false,
+      "signup_url": "https://api.together.ai/settings/api-keys"
     }
   ]
 }
